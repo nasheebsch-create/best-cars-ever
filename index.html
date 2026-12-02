@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نخبة السرعة | أفخم السيارات الرياضية العالمية</title>
+    
+    <!-- خطوط جوجل العربية الفاخرة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- مكتبة أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- إعدادات الألوان والخطوط المخصصة -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            800: '#16181d',
+                            900: '#0f1014',
+                            950: '#090a0d',
+                        },
+                        luxuryGold: {
+                            400: '#fbbf24',
+                            500: '#d4af37',
+                            600: '#b49020',
+                        },
+                        racingRed: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #090a0d;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* خلفية القسم الرئيسي */
+        .hero-section {
+            background: linear-gradient(to left, rgba(9, 10, 13, 0.94) 30%, rgba(9, 10, 13, 0.65) 100%),
+                        url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+
+        /* تأثير التوهج الذهبي والأحمر */
+        .glow-gold {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+        }
+        .glow-red {
+            box-shadow: 0 0 25px rgba(220, 38, 38, 0.25);
+        }
+
+        /* تأثير الظهور عند التمرير */
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.7s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f1014;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #dc2626;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-racingRed-600 selection:text-white">
+
+    <!-- ==================== 1. شريط التنقل العلوي ==================== -->
+    <header class="fixed top-0 w-full z-50 bg-obsidian-950/90 backdrop-blur-lg border-b border-white/10">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-racingRed-600 to-luxuryGold-500 flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-gauge-high text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-heading font-black text-xl sm:text-2xl tracking-wide text-white block leading-none">
+                            نخبة <span class="text-luxuryGold-500">السرعة</span>
+                        </span>
+                        <span class="text-[11px] font-bold text-racingRed-500 tracking-widest uppercase">ELITE SUPERCARS</span>
+                    </div>
+                </a>
+
+                <!-- روابط سطح المكتب -->
+                <div class="hidden md:flex items-center gap-8 font-heading font-bold text-sm text-slate-300">
+                    <a href="#home" class="hover:text-luxuryGold-500 transition-colors">الرئيسية</a>
+                    <a href="#showroom" class="hover:text-luxuryGold-500 transition-colors">معرض السيارات</a>
+                    <a href="#compare" class="hover:text-luxuryGold-500 transition-colors">مقارنة الأداء</a>
+                    <a href="#records" class="hover:text-luxuryGold-500 transition-colors">أرقام قياسية</a>
+                    <a href="#showroom" class="px-5 py-2.5 rounded-xl bg-gradient-to-l from-racingRed-600 to-racingRed-700 hover:from-racingRed-500 hover:to-racingRed-600 text-white shadow-lg shadow-racingRed-600/20 transition-all">
+                        استكشف الأسطول
+                    </a>
+                </div>
+
+                <!-- زر القائمة للهواتف -->
+                <button id="mobile-menu-btn" aria-label="القائمة" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-luxuryGold-500 hover:bg-white/5">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- قائمة الهواتف المنسدلة -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian-900 border-b border-white/10 px-4 pt-2 pb-6 space-y-2">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl font-heading font-bold text-slate-200 hover:bg-white/5 hover:text-luxuryGold-500">الرئيسية</a>
+            <a href="#showroom" class="mobile-link block px-4 py-3 rounded-xl font-heading font-bold text-slate-200 hover:bg-white/5 hover:text-luxuryGold-500">معرض السيارات</a>
+            <a href="#compare" class="mobile-link block px-4 py-3 rounded-xl font-heading font-bold text-slate-200 hover:bg-white/5 hover:text-luxuryGold-500">مقارنة الأداء</a>
+            <a href="#records" class="mobile-link block px-4 py-3 rounded-xl font-heading font-bold text-slate-200 hover:bg-white/5 hover:text-luxuryGold-500">أرقام قياسية</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. الواجهة الرئيسية (Hero Section) ==================== -->
+    <section id="home" class="hero-section min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-8 space-y-6">
+                <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/5 border border-luxuryGold-500/30 text-luxuryGold-400 text-xs sm:text-sm font-bold">
+                    <span class="w-2 h-2 rounded-full bg-racingRed-500 animate-ping"></span>
+                    <span>عالم السيارات الخارقة والفائقة (Supercars & Hypercars)</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black leading-tight text-white">
+                    هندسة تتحدى <span class="text-transparent bg-clip-text bg-gradient-to-l from-luxuryGold-400 to-racingRed-500">قوانين الفيزياء</span>
+                </h1>
+
+                <p class="text-slate-300 text-lg sm:text-xl max-w-2xl leading-relaxed">
+                    اكتشف أندر وأقوى التحف الميكانيكية في العالم؛ حيث تلتقي الديناميكية الهوائية المتطورة مع القوة الحصانية الجبارة والفخامة المطلقة.
+                </p>
+
+                <div class="flex flex-wrap gap-4 pt-2">
+                    <a href="#showroom" class="px-8 py-4 rounded-2xl bg-luxuryGold-500 hover:bg-luxuryGold-400 text-obsidian-950 font-heading font-black text-base transition-all hover:-translate-y-1 flex items-center gap-2 shadow-xl shadow-luxuryGold-500/20">
+                        <span>تصفح أفخم السيارات</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                    <a href="#compare" class="px-8 py-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-heading font-bold text-base transition-all hover:-translate-y-1 flex items-center gap-2">
+                        <i class="fa-solid fa-code-compare text-racingRed-500"></i>
+                        <span>قارن بين الوحوش</span>
+                    </a>
+                </div>
+
+                <!-- شريط إحصائيات سريع -->
+                <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-white/10 max-w-xl">
+                    <div>
+                        <span class="block font-heading font-black text-2xl sm:text-3xl text-luxuryGold-400">+1,800</span>
+                        <span class="text-xs text-slate-400">قوة حصانية قصوى</span>
+                    </div>
+                    <div>
+                        <span class="block font-heading font-black text-2xl sm:text-3xl text-racingRed-500">1.9 ث</span>
+                        <span class="text-xs text-slate-400">أسرع تسارع 0-100</span>
+                    </div>
+                    <div>
+                        <span class="block font-heading font-black text-2xl sm:text-3xl text-white">490 كم/س</span>
+                        <span class="text-xs text-slate-400">سرعات تتخطى الخيال</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. معرض أفخم السيارات الرياضية ==================== -->
+    <section id="showroom" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <!-- عنوان القسم -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+            <div>
+                <span class="text-racingRed-500 font-bold text-sm tracking-wider uppercase block mb-2">الأسطول الحصري</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white">أفخم السيارات الرياضية العالمية</h2>
+            </div>
+
+            <!-- التصفية حسب الفئة والعلامة التجارية -->
+            <div class="flex flex-wrap gap-3">
+                <select id="brand-filter" aria-label="تصفية حسب العلامة التجارية" class="bg-obsidian-800 border border-white/15 text-white text-sm font-heading font-bold rounded-xl px-4 py-3 focus:outline-none focus:border-luxuryGold-500">
+                    <option value="all">جميع العلامات التجارية</option>
+                    <option value="Bugatti">بوغاتي (Bugatti)</option>
+                    <option value="Koenigsegg">كونيغسيغ (Koenigsegg)</option>
+                    <option value="Ferrari">فيراري (Ferrari)</option>
+                    <option value="Lamborghini">لامبورغيني (Lamborghini)</option>
+                    <option value="McLaren">ماكلارين (McLaren)</option>
+                    <option value="Porsche">بورش (Porsche)</option>
+                </select>
+
+                <div class="flex bg-obsidian-800 p-1 rounded-xl border border-white/10" id="category-tabs">
+                    <button data-cat="all" class="cat-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-heading font-bold bg-luxuryGold-500 text-obsidian-950 transition-all">الكل</button>
+                    <button data-cat="Hypercar" class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-heading font-bold text-slate-300 hover:text-white transition-all">هايبر كار</button>
+                    <button data-cat="Supercar" class="cat-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-heading font-bold text-slate-300 hover:text-white transition-all">سوبر كار</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شبكة عرض السيارات -->
+        <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- يتم توليد البطاقات تلقائياً عبر JavaScript -->
+        </div>
+    </section>
+
+    <!-- ==================== 4. قسم المقارنة التفاعلية ==================== -->
+    <section id="compare" class="py-24 bg-obsidian-900/90 border-y border-white/10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto reveal">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-racingRed-600/15 border border-racingRed-500/30 text-racingRed-400 font-bold text-xs">
+                    مواجهة العمالقة
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white">المقارنة التقنية التفاعلية</h2>
+                <p class="text-slate-400 text-sm sm:text-base">اختر سيارتين من القائمة أدناه لمقارنة الأداء والمواصفات الميكانيكية وجهاً لوجه.</p>
+            </div>
+
+            <!-- قوائم اختيار السيارات -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                <div class="bg-obsidian-800 p-5 rounded-2xl border border-luxuryGold-500/30">
+                    <label for="car-select-1" class="block text-xs font-bold text-luxuryGold-400 mb-2">السيارة الأولى</label>
+                    <select id="car-select-1" class="w-full bg-obsidian-950 border border-white/15 text-white font-heading font-bold rounded-xl px-4 py-3 focus:outline-none focus:border-luxuryGold-500"></select>
+                </div>
+
+                <div class="bg-obsidian-800 p-5 rounded-2xl border border-racingRed-500/30">
+                    <label for="car-select-2" class="block text-xs font-bold text-racingRed-400 mb-2">السيارة الثانية</label>
+                    <select id="car-select-2" class="w-full bg-obsidian-950 border border-white/15 text-white font-heading font-bold rounded-xl px-4 py-3 focus:outline-none focus:border-racingRed-500"></select>
+                </div>
+            </div>
+
+            <!-- لوحة عرض المقارنة -->
+            <div id="comparison-board" class="bg-obsidian-950 rounded-3xl border border-white/10 overflow-hidden shadow-2xl">
+                <!-- يتم تحديث محتوى المقارنة ديناميكياً -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. قسم الأرقام القياسية والهندسة ==================== -->
+    <section id="records" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+            <div class="bg-gradient-to-b from-obsidian-800 to-obsidian-900 p-8 rounded-3xl border border-white/10 hover:border-luxuryGold-500/50 transition-all">
+                <div class="w-14 h-14 rounded-2xl bg-luxuryGold-500/15 text-luxuryGold-400 flex items-center justify-center text-2xl mb-6">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <h3 class="font-bold text-xl text-white mb-3">أنظمة الدفع الهجينة الفائقة</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    تجمع السيارات الحديثة مثل فيراري SF90 ولامبورغيني ريفويلتو بين محركات الاحتراق الداخلي ذات 12 أو 8 أسطوانات والمحركات الكهربائية لتوليد عزم دوران فوري مذهل.
+                </p>
+            </div>
+
+            <div class="bg-gradient-to-b from-obsidian-800 to-obsidian-900 p-8 rounded-3xl border border-white/10 hover:border-racingRed-500/50 transition-all">
+                <div class="w-14 h-14 rounded-2xl bg-racingRed-500/15 text-racingRed-500 flex items-center justify-center text-2xl mb-6">
+                    <i class="fa-solid fa-wind"></i>
+                </div>
+                <h3 class="font-bold text-xl text-white mb-3">الديناميكية الهوائية النشطة</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    أجنحة خلفية هيدروليكية ومشتتات هواء سفلية مستوحاة من سباقات الفورمولا 1 تولّد قوة ضغط سفلية تتجاوز طناً كاملاً لتثبيت السيارة على المنعطفات الحادة.
+                </p>
+            </div>
+
+            <div class="bg-gradient-to-b from-obsidian-800 to-obsidian-900 p-8 rounded-3xl border border-white/10 hover:border-luxuryGold-500/50 transition-all">
+                <div class="w-14 h-14 rounded-2xl bg-luxuryGold-500/15 text-luxuryGold-400 flex items-center justify-center text-2xl mb-6">
+                    <i class="fa-solid fa-gem"></i>
+                </div>
+                <h3 class="font-bold text-xl text-white mb-3">ألياف الكربون والتيتانيوم</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    هياكل أحادية مصنوعة بالكامل من ألياف الكربون فائقة الخفة وأنظمة عادم مطبوعة بتقنية ثلاثية الأبعاد من التيتانيوم لضمان أعلى نسبة قوة إلى وزن.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. التذييل (Footer) ==================== -->
+    <footer class="bg-obsidian-950 border-t border-white/10 py-12 px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-7xl mx-auto space-y-4">
+            <div class="flex items-center justify-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-racingRed-600 to-luxuryGold-500 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-gauge-high"></i>
+                </div>
+                <span class="font-heading font-black text-xl text-white">نخبة <span class="text-luxuryGold-500">السرعة</span></span>
+            </div>
+            <p class="text-slate-400 text-sm max-w-md mx-auto">
+                منصة رقمية متخصصة في استعراض أرقى وأقوى السيارات الرياضية الخارقة في العالم.
+            </p>
+            <p class="text-xs text-slate-500 pt-4 border-t border-white/5">
+                جميع الحقوق محفوظة © 2026 | نخبة السرعة للسيارات الفاخرة
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== نافذة التفاصيل التفاعلية (Modal) ==================== -->
+    <div id="car-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="bg-obsidian-900 border border-white/15 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl relative max-h-[90vh] overflow-y-auto">
+            <button id="close-modal" aria-label="إغلاق" class="absolute top-4 left-4 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-racingRed-600 text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- صورة السيارة -->
+            <div class="relative h-64 sm:h-80 w-full">
+                <img id="m-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian-900 via-obsidian-900/30 to-transparent"></div>
+                <div class="absolute bottom-5 right-6 left-6 flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                        <span id="m-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-luxuryGold-500 text-obsidian-950 inline-block mb-2"></span>
+                        <h3 id="m-title" class="text-2xl sm:text-4xl font-black text-white"></h3>
+                    </div>
+                    <div class="bg-black/60 backdrop-blur-md px-4 py-2 rounded-2xl border border-luxuryGold-500/40">
+                        <span class="text-[11px] text-slate-400 block">السعر التقديري</span>
+                        <span id="m-price" class="font-heading font-black text-lg sm:text-xl text-luxuryGold-400"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- المواصفات والمميزات -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <!-- شبكة الأرقام الدقيقة -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-obsidian-800 p-4 rounded-2xl border border-white/5 text-center">
+                        <i class="fa-solid fa-horse-head text-luxuryGold-400 text-lg mb-1"></i>
+                        <span id="m-hp" class="block font-heading font-black text-lg text-white"></span>
+                        <span class="text-xs text-slate-400">القوة الحصانية</span>
+                    </div>
+                    <div class="bg-obsidian-800 p-4 rounded-2xl border border-white/5 text-center">
+                        <i class="fa-solid fa-stopwatch text-racingRed-500 text-lg mb-1"></i>
+                        <span id="m-accel" class="block font-heading font-black text-lg text-white"></span>
+                        <span class="text-xs text-slate-400">0 - 100 كم/س</span>
+                    </div>
+                    <div class="bg-obsidian-800 p-4 rounded-2xl border border-white/5 text-center">
+                        <i class="fa-solid fa-gauge-max text-luxuryGold-400 text-lg mb-1"></i>
+                        <span id="m-speed" class="block font-heading font-black text-lg text-white"></span>
+                        <span class="text-xs text-slate-400">السرعة القصوى</span>
+                    </div>
+                    <div class="bg-obsidian-800 p-4 rounded-2xl border border-white/5 text-center">
+                        <i class="fa-solid fa-gears text-slate-300 text-lg mb-1"></i>
+                        <span id="m-engine" class="block font-heading font-bold text-sm text-white mt-0.5"></span>
+                        <span class="text-xs text-slate-400">المحرك</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white text-base mb-2">نبذة هندسية</h4>
+                    <p id="m-desc" class="text-slate-300 text-sm sm:text-base leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-luxuryGold-400 text-sm mb-3">أبرز التجهيزات والمميزات الحصرية:</h4>
+                    <ul id="m-features" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-slate-200"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== كود JavaScript التفاعلي ==================== -->
+    <script>
+        // قاعدة بيانات السيارات الرياضية الفاخرة
+        const carsDatabase = [
+            {
+                id: 1,
+                name: "بوغاتي شيرون سوبر سبورت",
+                brand: "Bugatti",
+                category: "Hypercar",
+                categoryAr: "هايبر كار",
+                hp: 1600,
+                accel: 2.4,
+                topSpeed: 440,
+                price: "$3,900,000",
+                engine: "8.0L W16 رباعي التيربو",
+                image: "https://images.unsplash.com/photo-1566023888476-6f17e362fbb7?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x500/16181d/d4af37?text=Bugatti+Chiron",
+                desc: "ذروة الفخامة والسرعة الفرنسية؛ صُممت لتجمع بين الراحة الملكية المطلقة والقدرة على اختراق حاجز 440 كم/س بثبات مذهل.",
+                features: [
+                    "هيكل خلفي ممتد لتعزيز الانسيابية الهوائية",
+                    "مقصورة داخلية من الجلد الطبيعي وألياف الكربون",
+                    "نظام تبريد متطور بـ 10 مبردات مستقلة",
+                    "إطارات ميشلان مخصصة للسرعات الفائقة"
+                ]
+            },
+            {
+                id: 2,
+                name: "كونيغسيغ جيسكو أبسولوت",
+                brand: "Koenigsegg",
+                category: "Hypercar",
+                categoryAr: "هايبر كار",
+                hp: 1600,
+                accel: 2.5,
+                topSpeed: 480,
+                price: "$3,400,000",
+                engine: "5.0L V8 مزدوج التيربو",
+                image: "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x500/16181d/d4af37?text=Koenigsegg+Jesko",
+                desc: "أسرع سيارة أنتجتها العلامة السويدية على الإطلاق، بمعامل سحب هوائي منخفض للغاية وناقل حركة ثوري من 9 سرعات.",
+                features: [
+                    "ناقل حركة Light Speed Transmission فوري الاستجابة",
+                    "زعانف خلفية مستوحاة من الطائرات المقاتلة",
+                    "تعمل بوقود E85 الحيوي لتوليد 1600 حصان",
+                    "سقف قابل للإزالة بوزن فائق الخفة"
+                ]
+            },
+            {
+                id: 3,
+                name: "فيراري SF90 سترادالي",
+                brand: "Ferrari",
+                category: "Supercar",
+                categoryAr: "سوبر كار هجينة",
+                hp: 1000,
+                accel: 2.5,
+                topSpeed: 340,
+                price: "$525,000",
+                engine: "4.0L V8 + 3 محركات كهربائية",
+                image: "https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x500/16181d/dc2626?text=Ferrari+SF90",
+                desc: "أول سيارة هجينة قابلة للشحن من فيراري، تمثل قفزة تكنولوجية تنقل تقنيات سباقات الفورمولا 1 إلى الطرقات العامة.",
+                features: [
+                    "نظام دفع رباعي ذكي لتوزيع العزم",
+                    "شاشة عدادات رقمية منحنية بقياس 16 بوصة",
+                    "وضعية قيادة كهربائية صامتة بالكامل",
+                    "جناح خلفي نشط يولد 390 كجم من الضغط السفلي"
+                ]
+            },
+            {
+                id: 4,
+                name: "لامبورغيني ريفويلتو",
+                brand: "Lamborghini",
+                category: "Supercar",
+                categoryAr: "سوبر كار هجينة",
+                hp: 1015,
+                accel: 2.5,
+                topSpeed: 350,
+                price: "$608,000",
+                engine: "6.5L V12 + 3 محركات كهربائية",
+                image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x500/16181d/d4af37?text=Lamborghini+Revuelto",
+                desc: "الوريث الشرعي لأسطورة أفينتادور، تجمع بين صوت محرك V12 التنفسي الصاخب وقوة الدفع الكهربائي الهجين.",
+                features: [
+                    "هيكل Monofuselage مصنوع بالكامل من ألياف الكربون",
+                    "13 وضعية قيادة مختلفة تناسب الحلبات والطرق",
+                    "تصميم مستقبلي حاد مع أبواب مقصية شهيرة",
+                    "شاشة تفاعلية مخصصة للراكب الأمامي"
+                ]
+            },
+            {
+                id: 5,
+                name: "ماكلارين 750S",
+                brand: "McLaren",
+                category: "Supercar",
+                categoryAr: "سوبر كار",
+                hp: 750,
+                accel: 2.8,
+                topSpeed: 332,
+                price: "$324,000",
+                engine: "4.0L V8 مزدوج التيربو",
+                image: "https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x500/16181d/dc2626?text=McLaren+750S",
+                desc: "أخف وأقوى سيارة إنتاجية من ماكلارين في فئتها، توفر توازناً مذهلاً وتواصلاً مباشراً بين السائق والطريق.",
+                features: [
+                    "وزن جاف يبلغ 1,277 كجم فقط",
+                    "نظام تعليق هيدروليكي متطور Proactive Chassis Control",
+                    "نظام عادم وسطي مستوحى من أسطورة ماكلارين P1",
+                    "مقاعد سباق كربونية فائقة الخفة"
+                ]
+            },
+            {
+                id: 6,
+                name: "بورش 911 GT3 RS",
+                brand: "Porsche",
+                category: "Supercar",
+                categoryAr: "سيارة حلبات قانونية",
+                hp: 525,
+                accel: 3.2,
+                topSpeed: 296,
+                price: "$241,000",
+                engine: "4.0L Flat-6 تنفس طبيعي",
+                image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80",
+                fallback: "https://placehold.co/800x500/16181d/d4af37?text=Porsche+911+GT3+RS",
+                desc: "سيدة الحلبات بلا منازع؛ صُممت بأقصى درجات الدقة الألمانية لتقديم أسرع أزمنة اللفات بفضل ديناميكيتها الهوائية الخارقة.",
+                features: [
+                    "نظام تقليل السحب الهوائي DRS بضغطة زر",
+                    "قوة ضغط سفلية تبلغ 860 كجم عند 285 كم/س",
+                    "محرك يدور حتى 9,000 دورة في الدقيقة",
+                    "إمكانية ضبط نظام التعليق مباشرة من عجلة القيادة"
+                ]
+            }
+        ];
+
+        // عناصر DOM
+        const carsGrid = document.getElementById('cars-grid');
+        const brandFilter = document.getElementById('brand-filter');
+        const catBtns = document.querySelectorAll('.cat-btn');
+        let currentBrand = 'all';
+        let currentCat = 'all';
+
+        // 1. دالة عرض بطاقات السيارات
+        function renderCars() {
+            carsGrid.innerHTML = '';
+            const filtered = carsDatabase.filter(car => {
+                const matchBrand = currentBrand === 'all' || car.brand === currentBrand;
+                const matchCat = currentCat === 'all' || car.category === currentCat;
+                return matchBrand && matchCat;
+            });
+
+            if (filtered.length === 0) {
+                carsGrid.innerHTML = `
+                    <div class="col-span-full text-center py-16 bg-obsidian-800/50 rounded-3xl border border-white/10">
+                        <i class="fa-solid fa-car-burst text-4xl text-slate-500 mb-3"></i>
+                        <p class="text-slate-300 font-heading font-bold text-lg">لا توجد سيارات تطابق معايير التصفية المختارة.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(car => {
+                const card = document.createElement('div');
+                card.className = 'bg-obsidian-800 rounded-3xl overflow-hidden border border-white/10 hover:border-luxuryGold-500/60 transition-all duration-300 flex flex-col group cursor-pointer glow-gold';
+                card.onclick = () => openCarModal(car);
+
+                card.innerHTML = `
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="${car.image}" alt="${car.name}" onerror="this.src='${car.fallback}'" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian-800 via-transparent to-transparent"></div>
+                        <span class="absolute top-4 right-4 px-3 py-1 rounded-full text-xs font-heading font-bold bg-obsidian-950/85 backdrop-blur-md text-luxuryGold-400 border border-luxuryGold-500/30">
+                            ${car.brand}
+                        </span>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-heading font-bold bg-racingRed-600 text-white">
+                            ${car.categoryAr}
+                        </span>
+                    </div>
+
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-5">
+                        <div>
+                            <h3 class="font-heading font-black text-xl text-white group-hover:text-luxuryGold-400 transition-colors mb-1">
+                                ${car.name}
+                            </h3>
+                            <p class="text-luxuryGold-500 font-heading font-extrabold text-sm">${car.price}</p>
+                        </div>
+
+                        <!-- مواصفات سريعة -->
+                        <div class="grid grid-cols-3 gap-2 bg-obsidian-950/80 p-3 rounded-2xl border border-white/5 text-center">
+                            <div>
+                                <span class="block font-heading font-black text-sm text-white">${car.hp}</span>
+                                <span class="text-[11px] text-slate-400">حصان</span>
+                            </div>
+                            <div class="border-x border-white/10">
+                                <span class="block font-heading font-black text-sm text-racingRed-500">${car.accel} ث</span>
+                                <span class="text-[11px] text-slate-400">0-100 كم/س</span>
+                            </div>
+                            <div>
+                                <span class="block font-heading font-black text-sm text-luxuryGold-400">${car.topSpeed}</span>
+                                <span class="text-[11px] text-slate-400">كم/س</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs font-heading font-bold text-slate-300 group-hover:text-white pt-1">
+                            <span>عرض المواصفات الكاملة</span>
+                            <i class="fa-solid fa-arrow-left text-luxuryGold-500 group-hover:-translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                `;
+                carsGrid.appendChild(card);
+            });
+        }
+
+        // مستمعات أحداث الفلترة
+        brandFilter.addEventListener('change', (e) => {
+            currentBrand = e.target.value;
+            renderCars();
+        });
+
+        catBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                catBtns.forEach(b => {
+                    b.classList.remove('bg-luxuryGold-500', 'text-obsidian-950');
+                    b.classList.add('text-slate-300');
+                });
+                btn.classList.add('bg-luxuryGold-500', 'text-obsidian-950');
+                btn.classList.remove('text-slate-300');
+                currentCat = btn.getAttribute('data-cat');
+                renderCars();
+            });
+        });
+
+        // 2. نافذة التفاصيل التفاعلية (Modal)
+        const modal = document.getElementById('car-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+
+        function openCarModal(car) {
+            document.getElementById('m-img').src = car.image;
+            document.getElementById('m-img').onerror = function() { this.src = car.fallback; };
+            document.getElementById('m-badge').textContent = `${car.brand} • ${car.categoryAr}`;
+            document.getElementById('m-title').textContent = car.name;
+            document.getElementById('m-price').textContent = car.price;
+            document.getElementById('m-hp').textContent = `${car.hp} HP`;
+            document.getElementById('m-accel').textContent = `${car.accel} ثانية`;
+            document.getElementById('m-speed').textContent = `${car.topSpeed} كم/س`;
+            document.getElementById('m-engine').textContent = car.engine;
+            document.getElementById('m-desc').textContent = car.desc;
+
+            const featuresList = document.getElementById('m-features');
+            featuresList.innerHTML = car.features.map(f => `
+                <li class="flex items-center gap-2 bg-obsidian-800/80 px-3.5 py-2.5 rounded-xl border border-white/5">
+                    <i class="fa-solid fa-check text-luxuryGold-400 text-xs"></i>
+                    <span>${f}</span>
+                </li>
+            `).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCarModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        closeModalBtn.addEventListener('click', closeCarModal);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeCarModal(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCarModal(); });
+
+        // 3. نظام المقارنة التفاعلية بين سيارتين
+        const select1 = document.getElementById('car-select-1');
+        const select2 = document.getElementById('car-select-2');
+        const comparisonBoard = document.getElementById('comparison-board');
+
+        function initComparison() {
+            carsDatabase.forEach((car, index) => {
+                const opt1 = new Option(`${car.name} (${car.brand})`, car.id);
+                const opt2 = new Option(`${car.name} (${car.brand})`, car.id);
+                select1.add(opt1);
+                select2.add(opt2);
+            });
+            select1.value = 1; // بوغاتي افتراضياً
+            select2.value = 3; // فيراري افتراضياً
+            updateComparison();
+        }
+
+        function updateComparison() {
+            const car1 = carsDatabase.find(c => c.id == select1.value);
+            const car2 = carsDatabase.find(c => c.id == select2.value);
+
+            // حساب النسب المئوية لأشرطة المقارنة البصرية
+            const hpPct1 = Math.min((car1.hp / 1800) * 100, 100);
+            const hpPct2 = Math.min((car2.hp / 1800) * 100, 100);
+            const speedPct1 = Math.min((car1.topSpeed / 500) * 100, 100);
+            const speedPct2 = Math.min((car2.topSpeed / 500) * 100, 100);
+
+            comparisonBoard.innerHTML = `
+                <!-- صور وأسماء السيارتين -->
+                <div class="grid grid-cols-2 border-b border-white/10">
+                    <div class="p-5 sm:p-8 text-center border-l border-white/10">
+                        <img src="${car1.image}" alt="${car1.name}" onerror="this.src='${car1.fallback}'" class="w-full h-36 sm:h-48 object-cover rounded-2xl mb-4">
+                        <span class="text-xs font-bold text-luxuryGold-400">${car1.brand}</span>
+                        <h3 class="font-heading font-black text-base sm:text-xl text-white mt-1">${car1.name}</h3>
+                    </div>
+                    <div class="p-5 sm:p-8 text-center">
+                        <img src="${car2.image}" alt="${car2.name}" onerror="this.src='${car2.fallback}'" class="w-full h-36 sm:h-48 object-cover rounded-2xl mb-4">
+                        <span class="text-xs font-bold text-racingRed-400">${car2.brand}</span>
+                        <h3 class="font-heading font-black text-base sm:text-xl text-white mt-1">${car2.name}</h3>
+                    </div>
+                </div>
+
+                <!-- صفوف المقارنة -->
+                <div class="divide-y divide-white/10 text-sm">
+                    <!-- القوة الحصانية -->
+                    <div class="p-5 space-y-2">
+                        <div class="flex justify-between font-heading font-bold">
+                            <span class="text-luxuryGold-400">${car1.hp} حصان</span>
+                            <span class="text-slate-400 text-xs">القوة الحصانية</span>
+                            <span class="text-racingRed-400">${car2.hp} حصان</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-obsidian-800 h-2.5 rounded-full overflow-hidden flex justify-end">
+                                <div class="bg-luxuryGold-500 h-full rounded-full transition-all duration-500" style="width: ${hpPct1}%"></div>
+                            </div>
+                            <div class="bg-obsidian-800 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-racingRed-600 h-full rounded-full transition-all duration-500" style="width: ${hpPct2}%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- السرعة القصوى -->
+                    <div class="p-5 space-y-2">
+                        <div class="flex justify-between font-heading font-bold">
+                            <span class="text-luxuryGold-400">${car1.topSpeed} كم/س</span>
+                            <span class="text-slate-400 text-xs">السرعة القصوى</span>
+                            <span class="text-racingRed-400">${car2.topSpeed} كم/س</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-obsidian-800 h-2.5 rounded-full overflow-hidden flex justify-end">
+                                <div class="bg-luxuryGold-500 h-full rounded-full transition-all duration-500" style="width: ${speedPct1}%"></div>
+                            </div>
+                            <div class="bg-obsidian-800 h-2.5 rounded-full overflow-hidden">
+                                <div class="bg-racingRed-600 h-full rounded-full transition-all duration-500" style="width: ${speedPct2}%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- التسارع -->
+                    <div class="p-5 flex justify-between items-center font-heading font-bold">
+                        <span class="${car1.accel <= car2.accel ? 'text-emerald-400' : 'text-white'}">${car1.accel} ثانية</span>
+                        <span class="text-slate-400 text-xs">التسارع (0 - 100 كم/س)</span>
+                        <span class="${car2.accel <= car1.accel ? 'text-emerald-400' : 'text-white'}">${car2.accel} ثانية</span>
+                    </div>
+
+                    <!-- المحرك -->
+                    <div class="p-5 flex justify-between items-center text-xs sm:text-sm">
+                        <span class="text-slate-200 font-medium">${car1.engine}</span>
+                        <span class="text-slate-400 text-xs">نوع المحرك</span>
+                        <span class="text-slate-200 font-medium text-left">${car2.engine}</span>
+                    </div>
+
+                    <!-- السعر -->
+                    <div class="p-5 flex justify-between items-center font-heading font-black bg-obsidian-900/60">
+                        <span class="text-luxuryGold-400">${car1.price}</span>
+                        <span class="text-slate-400 text-xs font-normal">السعر التقديري</span>
+                        <span class="text-racingRed-400">${car2.price}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        select1.addEventListener('change', updateComparison);
+        select2.addEventListener('change', updateComparison);
+
+        // 4. قائمة الهواتف وتأثير التمرير
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+        });
+
+        function revealOnScroll() {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 70) {
+                    el.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', revealOnScroll);
+
+        // تشغيل الدوال عند تحميل الصفحة
+        window.onload = function() {
+            renderCars();
+            initComparison();
+            revealOnScroll();
+        };
+    </script>
+</body>
+</html>
